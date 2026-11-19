@@ -1,9 +1,8 @@
 <h1 align="center">Muhammed Salim K T</h1>
 
 <p align="center">
-  <strong>AI/ML Engineer: LLM systems, RAG, agent orchestration, speech &amp; vision</strong><br>
-  4+ years shipping production AI · Kochi, India<br>
-  Open to roles in the UAE/Gulf, Europe (with relocation) and remote
+  <strong>Software Engineer (AI/ML): LLM systems, RAG, agent orchestration, speech &amp; vision</strong><br>
+  4+ years shipping production AI · Kochi, India
 </p>
 
 <p align="center">
@@ -68,4 +67,4 @@ I build production LLM systems end to end: agent orchestration, retrieval, speec
 
 ---
 
-AI/ML engineer at Netstratum Technologies since June 2022. Open to roles in the UAE/Gulf, Europe (with relocation) and remote: **mohdsalimkt@gmail.com**
+Software engineer (AI/ML) at Netstratum Technologies since June 2022. Contact: **mohdsalimkt@gmail.com**
