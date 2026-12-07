@@ -26,7 +26,7 @@ I build production LLM systems end to end: agent orchestration, retrieval, speec
 
 ### What I have built at work
 
-**Multi-agent tool-calling engine.** `bm-agent-engine` replaced the CrewAI-based orchestration of an on-premise enterprise LLM platform and now serves all its agent traffic; I was the largest contributor to its ~49k lines. A 73-toolset registry, ReAct agents with tiered escalation, and a FAST / SMALL / LARGE / THINKING router over vLLM and Ollama. Because the SSE event contract was kept exactly, the UI cut over with a single config change.
+**Multi-agent tool-calling engine.** I wrote the engine that replaced the CrewAI-based orchestration of an on-premise enterprise LLM platform; it now serves all of that platform's agent traffic. A 73-toolset registry, ReAct agents with tiered escalation, and a FAST / SMALL / LARGE / THINKING router over vLLM and Ollama. Because the SSE event contract was kept exactly, the UI cut over with a single config change.
 
 **Enterprise RAG.** Docling + RapidOCR ingestion, Sentence-Transformers embeddings, a Cassandra vector schema, and hybrid keyword + semantic retrieval with re-ranking over 10M+ embeddings. Quantization, batching and caching brought average inference to 1.8 s; model failover and warm caching hold 99.7% uptime.
 
@@ -38,6 +38,8 @@ I build production LLM systems end to end: agent orchestration, retrieval, speec
 
 | Project | What it is |
 |---|---|
+| **[Runway Sentinel](https://github.com/salimkt/runway-sentinel)** · [live demo](https://salimkt.github.io/runway-sentinel/) | LangGraph multi-agent system that warns a CEO 13 weeks ahead when cash will get tight, attributes the breach to concrete drivers and proposes the cheapest fix. A human approves the plan before the brief is written, and every number comes from the simulator, not the model. LangGraph, FastAPI, SQLite checkpoints. |
+| **[Brand Pulse](https://github.com/salimkt/brand-pulse)** · [live app](https://salimkt.github.io/brand-pulse/) | Mobile-first browser agent: a React PWA drives a real cloud Chrome (Browserbase + Playwright over CDP) through a LangGraph agent, with human approval before anything is posted. |
 | **[DataRat](https://github.com/salimkt/DataRat)** · [live demo](https://salimkt.github.io/DataRat/) | AI data analyst. Connect 11 kinds of data source and get KPIs, anomalies and Holt-Winters forecasts; a Planner → SQL → Analyst → Narrator agent pipeline answers plain-English questions, with a rules engine as fallback and a read-only SQL guard. FastAPI, DuckDB, React. |
 | **[3xDezine](https://github.com/salimkt/3xdezine)** · [live demo](https://salimkt.github.io/3xdezine/) | Home design and costing. 2D floor plan to WebGPU 3D walkthrough with a live material estimate and GST-ready quotation; 300+ unit tests and 136 pgTAP database assertions. TypeScript, Fastify, Supabase, Kotlin. |
 | **[small-model-agents](https://github.com/salimkt/small-model-agents)** | Reference implementation of reliable agents on small models: schema-validated tool calling, tiered routing, evidence-based escalation, an MCP server, and an eval harness whose CI gate blocks regressions. Python stdlib. |
@@ -59,7 +61,7 @@ I build production LLM systems end to end: agent orchestration, retrieval, speec
 
 ### Stack
 
-`Python` `FastAPI` `Django` `Celery` `vLLM` `Ollama` `Hugging Face` `PyTorch` `LangChain` `CrewAI` `MCP`
+`Python` `FastAPI` `Django` `Celery` `vLLM` `Ollama` `Hugging Face` `PyTorch` `LangGraph` `LangChain` `MCP`
 `Cassandra` `pgvector` `Qdrant` `FAISS` `PostgreSQL` `DuckDB` `Redis` `Kafka` `RabbitMQ`
 `Whisper` `NVIDIA Canary` `Tacotron2` `LayoutLMv3` `PaddleOCR-VL` `Qwen-VL`
 `Kubernetes` `Docker` `GCP` `GitLab CI` `GitHub Actions`
@@ -67,4 +69,4 @@ I build production LLM systems end to end: agent orchestration, retrieval, speec
 
 ---
 
-Software engineer (AI/ML) at Netstratum Technologies since June 2022. Contact: **mohdsalimkt@gmail.com**
+Software engineer (AI/ML) since June 2022. Contact: **mohdsalimkt@gmail.com**
