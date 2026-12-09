@@ -18,7 +18,7 @@ I build production AI platforms in Python and React. I'm the largest contributor
 
 ### At a glance
 
-- **Multi-tenant AI workflow platform (largest contributor, 962 of 1,948 engine commits):** graph engine streamed live as NDJSON, fair scheduling in one atomic Redis Lua script (per-tenant limits, leases, fail-open), AI credit metering, human-in-the-loop, agents that build workflows from plain English, a React 19 studio. [Engineering showcase →](https://muhammed-salim.onrender.com/showcase.html)
+- **Multi-tenant AI workflow platform (largest contributor to the core). What I built:** the graph engine (topological order, parallel branches, streamed live as NDJSON), fair multi-tenant scheduling in one atomic Redis Lua script (per-tenant limits, leases, fail-open), AI credit metering, human-in-the-loop pause and resume, flow versioning, a tenant-scoped event bus, the architect agent that builds workflows from plain English, and the React 19 studio's session layer and streaming run view. [Engineering showcase →](https://muhammed-salim.onrender.com/showcase.html)
 - **Measured on the platform:** PostgreSQL table listing **137 s → 1.3 s**, "list my flows" **~80 s → instant**, **~60–80 ms** saved per agent run, image push **437 MB → 19 MB**
 - **Production speech AI (lead developer):** Whisper on vLLM and NVIDIA Canary with automatic fallback, separate Celery queues for transcription and call analytics, recordings up to 10 hours, speaker diarization
 - **Self-hosted RAG (core developer):** **10M+ embeddings**, **10k+ queries/day**, **1.8 s** average response, **99.7%** uptime, no customer data leaves the client
