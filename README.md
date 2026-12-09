@@ -1,7 +1,7 @@
 <h1 align="center">Muhammed Salim K T</h1>
 
 <p align="center">
-  <strong>Software Engineer (AI/ML): LLM systems, RAG, agent orchestration, speech &amp; vision</strong><br>
+  <strong>Software Engineer (AI/ML): Speech AI (Whisper, vLLM) · RAG at scale · System Design</strong><br>
   4+ years shipping production AI · Kochi, India
 </p>
 
@@ -13,26 +13,26 @@
 
 ---
 
-I build production LLM systems end to end: agent orchestration, retrieval, speech pipelines, model serving, and the evaluation that keeps them honest. Most of it runs on-premise and air-gapped inside enterprise customers' own infrastructure.
+I design and run production AI systems in Python. My two main projects are a production speech-AI platform and an on-premise enterprise RAG platform, and both are built on asynchronous Celery queue architectures: heavy, slow work (ingestion, transcription, analytics) goes onto queues processed by scalable workers, so user-facing APIs stay fast and failures can be retried safely. Most of it runs on-premise and air-gapped inside enterprise customers' own infrastructure.
 
 ### At a glance
 
-- **12B → 32B-class results:** my advanced custom agentic system lets a compact 12B model deliver 32B-class results, moving each deployment from a GPU cluster to a single node
-- **10M+ embeddings** in production RAG, serving **10k+ queries/day**
-- **+45%** answer accuracy over the bare-LLM baseline, **1.8 s** average inference latency, **99.7%** uptime
-- **94%** speech-to-text accuracy and **92%** live-caption accuracy in production
+- **Production speech AI:** Whisper and NVIDIA Canary on vLLM, Redis priority queues (levels 0–99), Celery workers on stateless HA nodes, recordings up to 10 hours
+- **RAG at scale:** **10M+ embeddings**, **10k+ queries/day**, **1.8 s** average response, **99.7%** uptime
+- **+45%** answer accuracy over the bare-LLM baseline and **−70%** retrieval time
+- **System design:** separate Celery queues for transcription, call analytics and document ingestion; idempotent jobs; three-step model failover
 - **50k+ concurrent users** on real-time WebSocket / REST services
 - **8 Kubernetes environments**, including **two GPU/DGX clusters**
 
 ### What I have built at work
 
-**Advanced custom agentic system.** I architected the multi-agent system that replaced the CrewAI-based orchestration of an on-premise enterprise LLM platform; it now serves all of that platform's agent traffic. Schema-validated tool calling with retry on violation, 73 integrated toolsets behind one registry, ReAct agents with evidence-based escalation, an intelligent FAST / SMALL / LARGE / THINKING model router over vLLM and Ollama, and Redis admission control. Because the SSE event contract was kept exactly, the UI cut over with a single config change.
+**A production speech-AI platform.** It transcribes voicemails and call recordings for a US hosted-telephony provider, on Whisper and NVIDIA Canary served by vLLM. Jobs enter Redis priority queues (levels 0–99), so urgent work is processed first, and feed Celery workers on stateless, high-availability nodes that scale out with load. Transcription and call analytics (LLM summaries) run on separate Celery queues, so analytics never hold up transcription. Three-step model failover (Canary → Whisper → shared vLLM tier) is triggered by checking the transcript itself rather than trusting the HTTP status; jobs are idempotent through hash-based duplicate suppression; a GPU-error watchdog guards the nodes. Recordings up to 10 hours are split into 45-minute chunks, with language detection and speaker diarization.
 
-**Enterprise RAG.** Docling + RapidOCR ingestion, Sentence-Transformers embeddings, a Cassandra vector schema, and hybrid keyword + semantic retrieval with re-ranking over 10M+ embeddings. Quantization, batching and caching brought average inference to 1.8 s; model failover and warm caching hold 99.7% uptime.
+**An on-premise enterprise RAG platform.** The retrieval-augmented generation platform behind an enterprise AI chat product: 10M+ embeddings, 10,000+ queries a day, 1.8 s average response, 99.7% uptime, and no customer data leaves the client's infrastructure. An asynchronous ingestion pipeline on Celery queues does layout-aware parsing of scanned documents and tables (Docling, RapidOCR), then structure-aware chunking and embedding, in the background while chat stays fast. Hybrid keyword + semantic search with re-ranking gave +45% answer accuracy over the base LLM and −70% retrieval time; quantization, batching and caching keep inference fast, and an LLM response-quality evaluation gates every release.
 
-**Speech AI in production.** A transcription service for a US hosted-telephony provider's voicemail and call recordings: NVIDIA Canary and Whisper on vLLM with automatic failover, Redis priority queues and Celery workers, recordings up to 10 hours, and speaker diarization. Also: Whisper STT (94%), Tacotron2 TTS and live captions (92%) in a video-calling product.
+**Agent orchestration.** I also built the platform's agent orchestration layer (schema-validated tool calling, model routing, 73 tools). It lets a smaller 12B model handle work that used to need a 32B model, so each deployment runs on one GPU node.
 
-**Vision and documents.** PaddleOCR-VL and Qwen-VL served through Transformers, a pluggable OCR layer feeding RAG, and LayoutLMv3 fine-tuned to 91% F1 on 100K+ documents a month.
+**Model training, real-time and documents.** Fine-tuned LLMs (including Arabic) with LoRA / QLoRA in Unsloth, and Whisper with Hugging Face Transformers. Whisper STT (94%), Tacotron2 TTS and live captions (92%) in a video-calling product. PaddleOCR-VL and Qwen-VL served through Transformers, and LayoutLMv3 fine-tuned to 91% F1 on 100K+ documents a month.
 
 ### Selected public work
 
