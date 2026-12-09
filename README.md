@@ -17,7 +17,7 @@ I build production LLM systems end to end: agent orchestration, retrieval, speec
 
 ### At a glance
 
-- **12B → 32B-class:** my multi-agent engine lets a 12B model do 32B-class work, moving each deployment from a GPU cluster to a single node
+- **12B → 32B-class results:** my advanced custom agentic system lets a compact 12B model deliver 32B-class results, moving each deployment from a GPU cluster to a single node
 - **10M+ embeddings** in production RAG, serving **10k+ queries/day**
 - **+45%** answer accuracy over the bare-LLM baseline, **1.8 s** average inference latency, **99.7%** uptime
 - **94%** speech-to-text accuracy and **92%** live-caption accuracy in production
@@ -26,7 +26,7 @@ I build production LLM systems end to end: agent orchestration, retrieval, speec
 
 ### What I have built at work
 
-**Multi-agent tool-calling engine.** I wrote the engine that replaced the CrewAI-based orchestration of an on-premise enterprise LLM platform; it now serves all of that platform's agent traffic. A 73-toolset registry, ReAct agents with tiered escalation, and a FAST / SMALL / LARGE / THINKING router over vLLM and Ollama. Because the SSE event contract was kept exactly, the UI cut over with a single config change.
+**Advanced custom agentic system.** I architected the multi-agent system that replaced the CrewAI-based orchestration of an on-premise enterprise LLM platform; it now serves all of that platform's agent traffic. Schema-validated tool calling with retry on violation, 73 integrated toolsets behind one registry, ReAct agents with evidence-based escalation, an intelligent FAST / SMALL / LARGE / THINKING model router over vLLM and Ollama, and Redis admission control. Because the SSE event contract was kept exactly, the UI cut over with a single config change.
 
 **Enterprise RAG.** Docling + RapidOCR ingestion, Sentence-Transformers embeddings, a Cassandra vector schema, and hybrid keyword + semantic retrieval with re-ranking over 10M+ embeddings. Quantization, batching and caching brought average inference to 1.8 s; model failover and warm caching hold 99.7% uptime.
 
