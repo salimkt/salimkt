@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Software Engineer (AI/ML): Speech AI (Whisper, vLLM) · RAG at scale · System Design</strong><br>
-  4+ years shipping production AI · Kochi, India
+  4+ years shipping production AI · Ajman, UAE
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ I design and run production AI systems in Python. My two main projects are a pro
 
 ### What I have built at work
 
-**A production speech-AI platform.** It transcribes voicemails and call recordings for a US hosted-telephony provider, on Whisper and NVIDIA Canary served by vLLM. Jobs enter Redis priority queues (levels 0–99), so urgent work is processed first, and feed Celery workers on stateless, high-availability nodes that scale out with load. Transcription and call analytics (LLM summaries) run on separate Celery queues, so analytics never hold up transcription. Three-step model failover (Canary → Whisper → shared vLLM tier) is triggered by checking the transcript itself rather than trusting the HTTP status; jobs are idempotent through hash-based duplicate suppression; a GPU-error watchdog guards the nodes. Recordings up to 10 hours are split into 45-minute chunks, with language detection and speaker diarization.
+**A production speech-AI platform.** It transcribes voicemails and call recordings for a US hosted-telephony provider, on Whisper and NVIDIA Canary served by vLLM. Jobs enter Redis priority queues (levels 0–99), so urgent work is processed first, and feed Celery workers on stateless, high-availability nodes that scale out with load. Transcription and call analytics (LLM summaries) run on separate Celery queues, so analytics never hold up transcription. Three-step model failover (Canary → Whisper → shared vLLM tier) is triggered by checking the transcript itself rather than trusting the HTTP status; jobs are idempotent through hash-based duplicate suppression; a GPU-error watchdog. Recordings up to 10 hours are split into 45-minute chunks, with language detection and speaker diarization.
 
 **An on-premise enterprise RAG platform.** The retrieval-augmented generation platform behind an enterprise AI chat product: 10M+ embeddings, 10,000+ queries a day, 1.8 s average response, 99.7% uptime, and no customer data leaves the client's infrastructure. An asynchronous ingestion pipeline on Celery queues does layout-aware parsing of scanned documents and tables (Docling, RapidOCR), then structure-aware chunking and embedding, in the background while chat stays fast. Hybrid keyword + semantic search with re-ranking gave +45% answer accuracy over the base LLM and −70% retrieval time; quantization, batching and caching keep inference fast, and an LLM response-quality evaluation gates every release.
 
